@@ -9,6 +9,8 @@ class Main{
 			System.out.print("Input a positive integer (Press -1 to terminate) : ");
 			int positiveNo=in.nextInt();
 			
+			int digitCount =0;
+			
 			if (positiveNo != -1){
 				if (positiveNo > 0){
 					if (isNotDuplicate(positiveNo)){
@@ -38,6 +40,14 @@ class Main{
 			}
 		}
 	}
+	
+	public static boolean isNotDuplicate(int positiveNo){return true;}
+	public static boolean isDigitCountAlreadyExistInArray(int digitCount){return true;}
+	public static void extendColumnInArray(){}
+	public static void extendRowInArray(){}
+	public static void storeNumberInArray(int positiveNo){}
+	public static void printResults(){}
+	
 }
 
 
