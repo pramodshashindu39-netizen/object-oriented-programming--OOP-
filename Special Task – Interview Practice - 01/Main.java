@@ -19,7 +19,7 @@ class Main{
 					if (isDigitCountAlreadyExistInArray(digitCount,rowIndex)){
 						if (isNotDuplicate(positiveNo,rowIndex[0])){
 							extendColumnInArray(rowIndex[0]);
-							storeNumberInArray(positiveNo);
+							storeNumberInArray(positiveNo,rowIndex[0]);
 							continue;
 						}else{
 							System.out.println(positiveNo+"is duplicate.Try again ...");
@@ -28,7 +28,8 @@ class Main{
 
 					}else{
 						extendRowInArray();
-						storeNumberInArray(positiveNo);
+						extendColumnInArray(rowIndex[0]);
+						storeNumberInArray(positiveNo,rowIndex[0]);
 						continue;	
 					}
 					
@@ -60,6 +61,7 @@ class Main{
 				return true;
 			}
 		}
+		rowIndex[0]=numberCollection.length;
 		return false;
 	}
 	
@@ -86,7 +88,10 @@ class Main{
 		
 	}
 	
-	public static void storeNumberInArray(int positiveNo){}
+	public static void storeNumberInArray(int positiveNo,int index ){
+		int finalIndex=numberCollection[index].length-1;
+		numberCollection[index][finalIndex]=positiveNo;
+	}
 	
 	public static void printResults(){}
 	
