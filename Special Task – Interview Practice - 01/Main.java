@@ -93,7 +93,21 @@ class Main{
 		numberCollection[index][finalIndex]=positiveNo;
 	}
 	
-	public static void printResults(){}
+	public static void printResults(){
+		printResultInsertionOrder();
+		printResultSortingOrder();
+	}
+	
+	public static void printResultInsertionOrder(){
+		for (int i = 0; i < numberCollection.length; i++){
+			int columnLength=numberCollection[i].length;
+			for (int j = 0; j < columnLength ; j++){
+				System.out.print("\t"+numberCollection[i][j]);
+			}
+			System.out.println();
+		}
+	}
+	public static void printResultSortingOrder(){}
 	
 }
 //isNotDuplicate(positiveNo)
