@@ -17,7 +17,7 @@ class Main{
 				if (positiveNo > 0){
 					int[] rowIndex=new int[1];
 					if (isDigitCountAlreadyExistInArray(digitCount,rowIndex)){
-						if (isNotDuplicate(positiveNo)){
+						if (isNotDuplicate(positiveNo,rowIndex[0])){
 							extendColumnInArray(rowIndex[0]);
 							storeNumberInArray(positiveNo);
 							continue;
@@ -43,7 +43,15 @@ class Main{
 		}
 	}
 	
-	public static boolean isNotDuplicate(int positiveNo){return true;}
+	public static boolean isNotDuplicate(int positiveNo,int rowIndex){
+		for (int i = 0; i < numberCollection[rowIndex].length  ; i++){
+			if (positiveNo==numberCollection[rowIndex][i]){
+				return false;
+			}
+		}
+		
+	return true;
+	}
 	
 	public static boolean isDigitCountAlreadyExistInArray(int digitCount,int[] rowIndex){
 		for (int i = 0; i < numberCollection.length; i++){
