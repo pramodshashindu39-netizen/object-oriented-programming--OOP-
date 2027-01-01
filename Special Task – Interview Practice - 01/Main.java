@@ -94,8 +94,18 @@ class Main{
 	}
 	
 	public static void printResults(){
+		System.out.println("--------------------------------------------------------------------------------");
+		System.out.println("Print Results (Insertion Order)");
+		System.out.println("--------------------------------------------------------------------------------");
 		printResultInsertionOrder();
+		
+		System.out.println("\n");
+		
+		System.out.println("--------------------------------------------------------------------------------");
+		System.out.println("Print Sorted Results");
+		System.out.println("--------------------------------------------------------------------------------");
 		printResultSortingOrder();
+		
 	}
 	
 	public static void printResultInsertionOrder(){
@@ -107,7 +117,31 @@ class Main{
 			System.out.println();
 		}
 	}
-	public static void printResultSortingOrder(){}
+	
+	public static void printResultSortingOrder(){
+		for (int i = 0; i < numberCollection.length ; i++){
+			for (int j = 0; j < numberCollection[i].length; j++){
+				for (int t = 0; t < numberCollection[i].length-1-j ; t++){
+					if (numberCollection[i][t]>numberCollection[i][t+1]){
+						int maxValue = numberCollection[i][t];
+						numberCollection[i][t]=numberCollection[i][t+1];
+						numberCollection[i][t+1]=maxValue;
+					}
+				}
+			}
+		}
+		
+		for (int i = 0; i < numberCollection.length; i++){
+			int columnLength=numberCollection[i].length;
+			for (int j = 0; j < columnLength ; j++){
+				System.out.print("\t"+numberCollection[i][j]);
+			}
+			System.out.println();
+		}
+		
+	}
+	
+	//public static void copyValuesToTempArray(){}
 	
 }
 //isNotDuplicate(positiveNo)
